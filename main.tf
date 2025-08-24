@@ -1,23 +1,12 @@
-variable "region" {
-  description = "value of aws region"
-}
-
-variable "ami-value" {
-  description = "value of ami"
-}
-
-variable "instance-type" {
-  description = "value of instance type"
-}
-
 provider "aws" {
-  region = var.region
+  region = "us-east-1"
 }
 
 resource "aws_instance" "chetan" {
-    ami = var.ami-value
-    instance_type = var.instance-type
-    tags = {
-      Name = "EC2 Terrafrom Variable demo"
-    }
+  ami = "ami-020cba7c55df1f615"
+  instance_type = "t2.micro"
+  tags = {
+    Name= "My-First-EC2-using-Terraform"
+  }
+
 }
